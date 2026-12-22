@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Home Light Control Dashboard">
+    <title>LumaHome | Smart Lighting</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<body>
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <span>✦</span> LumaHome
+            </div>
+
+            <nav>
+                <p class="nav-label">MENU</p>
+                <a href="#dashboard" class="active">◫ Dashboard</a>
+                <a href="#rooms">▦ My Rooms</a>
+                <a href="#scenes">◉ Light Scenes</a>
+                <a href="#schedule">◷ Schedule</a>
+                <a href="#energy">⌁ Energy Usage</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#settings">⚙ Settings</a>
+                <p>Smart Home Control</p>
+                <small>Version 1.0.0</small>
+            </div>
+        </aside>
+
+        <main 
+        class="main-content" id="dashboard">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR SMART HOME</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="profile">
+                    <span>● System Online</span>
+                    <div class="avatar">P</div>
+                </div>
+            </header>
+
+            <section class="welcome-card">
+                <div>
+                    <p>WELCOME BACK</p>
+                    <h2>Your home, your control.</h2>
+                    <p>Manage your lighting experience in one place.</p>
+                </div>
+                <div class="welcome-icon">☀</div>
+            </section>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <p>Total Lights</p>
+                    <h2 id="totalLights">4</h2>
+                    <small>Connected lights</small>
+                </article>
+
+                <article class="stat-card">
+                    <p>Lights On</p>
+                    <h2 id="activeLights">0</h2>
+                    <small>Currently active</small>
+                </article>
+
+                <article class="stat-card">
+                    <p>Energy Usage</p>
+                    <h2 id="energyUsage">0 W</h2>
+                    <small>Estimated current load</small>
+                </article>
+            </section>
+
+            <section class="rooms-section" id="rooms">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR SPACE</p>
+                        <h2>Room Lighting</h2>
+                    </div>
+                    <div class="master-controls">
+                       <label for="masterBrightness">Master Brightness</label>
+                              <input
+                                  type="range"
+                                 id="masterBrightness"
+                                 min="10"
+                                  max="100"
+                                 value="100"
+                                          >
+                                <button id="allLightsBtn">Turn All On</button>
+                                 </div>
+                </div>
+                        .master-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.master-controls label {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+#masterBrightness {
+    width: 100px;
+    accent-color: var(--accent);
+}
+
+@media (max-width: 600px) {
+    .master-controls {
+        flex-wrap: wrap;
+    }
+}
+                <div class="room-grid">
+
+                    <article class="room-card" data-room="Living Room">
+                        <div class="room-icon">🛋️</div>
+                        <p>Living Room</p>
+                        <h3>Ceiling Light</h3>
+                        <span class="status">OFF</span>
+                        <input type="range" min="0" max="100" value="0" class="brightness" aria-label="Living room brightness">
+                        <button class="toggle-btn">Turn On</button>
+                    </article>
+
+                    <article class="room-card" data-room="Bedroom">
+                        <div class="room-icon">🛏️</div>
+                        <p>Bedroom</p>
+                        <h3>Bedside Light</h3>
+                        <span class="status">OFF</span>
+                        <input type="range" min="0" max="100" value="0" class="brightness" aria-label="Bedroom brightness">
+                        <button class="toggle-btn">Turn On</button>
+                    </article>
+
+                    <article class="room-card" data-room="Kitchen">
+                        <div class="room-icon">🍳</div>
+                        <p>Kitchen</p>
+                        <h3>Kitchen Light</h3>
+                        <span class="status">OFF</span>
+                        <input type="range" min="0" max="100" value="0" class="brightness" aria-label="Kitchen brightness">
+                        <button class="toggle-btn">Turn On</button>
+                    </article>
+
+                    <article class="room-card" data-room="Bathroom">
+                        <div class="room-icon">🚿</div>
+                        <p>Bathroom</p>
+                        <h3>Mirror Light</h3>
+                        <span class="status">OFF</span>
+                        <input type="range" min="0" max="100" value="0" class="brightness" aria-label="Bathroom brightness">
+                        <button class="toggle-btn">Turn On</button>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="scenes-section" id="scenes">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">QUICK CONTROL</p>
+                        <h2>Lighting Scenes</h2>
+                    </div>
+                </div>
+
+                <div class="scene-grid">
+                    <button class="scene-btn" data-scene="Relax">🌙 Relax</button>
+                    <button class="scene-btn" data-scene="Focus">🎯 Focus</button>
+                    <button class="scene-btn" data-scene="Reading">📖 Reading</button>
+                    <button class="scene-btn" data-scene="Night">✨ Night</button>
+                    <button class="scene-btn" data-scene="Movie">🎬 Movie</button>
+                    <button class="scene-btn" data-scene="Custom">🎨 Custom</button>
+                </div>
+            </section>
+
+            <article class="panel" id="energy">
+               <p class="eyebrow">POWER MONITOR</p>
+                 <h2>Energy Overview</h2>
+
+                  <h3 id="energyDetail">0 W</h3>
+              <p>Estimated current lighting power</p>
+
+              <div class="chart-container">
+               <canvas id="energyChart"></canvas>
+                </div>
+
+               <p id="estimatedCost">Estimated cost: ₹0.00</p>
+                  </article>
+
+                <article class="panel" id="schedule">
+                    <p class="eyebrow">RECENT ACTIVITY</p>
+                    <div class="activity-heading">
+                         <h2>Activity History</h2>
+                      <button id="clearActivity">Clear History</button>
+                        </div>
+
+                    <ul id="activityList">
+                        <li>No activity yet.</li>
+                    </ul>
+                </article>
+            </section>
+
+            <footer>
+                LumaHome © 2026 · Smart Living Made Simple
+            </footer>
+
+        </main>
+        <!-- SETTINGS SECTION -->
+
+<section class="settings-section" id="settings">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">PERSONALIZATION</p>
+            <h2>Settings & Preferences</h2>
+        </div>
+    </div>
+
+    <div class="settings-panel">
+
+        <div class="setting-row">
+            <div>
+                <h3>Home Name</h3>
+                <p>Customize your smart home name.</p>
+            </div>
+            <input
+                type="text"
+                id="homeNameInput"
+                value="LumaHome"
+                maxlength="30"
+            >
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <h3>Default Brightness</h3>
+                <p>Brightness for newly activated lights.</p>
+            </div>
+            <input
+                type="range"
+                id="defaultBrightness"
+                min="10"
+                max="100"
+                value="100"
+            >
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <h3>Sound Notifications</h3>
+                <p>Enable or disable interface sounds.</p>
+            </div>
+            <input type="checkbox" id="soundToggle">
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <h3>Reset Dashboard</h3>
+                <p>Restore default lighting and settings.</p>
+            </div>
+            <button id="resetDashboard">Reset</button>
+        </div>
+
+        <button id="saveSettings" class="add-schedule-btn">
+            Save Preferences
+        </button>
+
+        <p id="settingsMessage" aria-live="polite"></p>
+
+    </div>
+</section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+ <section class ="bottom-grid">
+
+ </section>
+<!-- AUTOMATIC LIGHT SCHEDULING -->
+
+<section class="schedule-section" id="schedule">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">AUTOMATION</p>
+            <h2>Light Scheduling</h2>
+        </div>
+    </div>
+
+    <div class="schedule-panel">
+
+        <form id="scheduleForm">
+
+            <div class="schedule-form-grid">
+
+                <div class="form-group">
+                    <label for="scheduleRoom">Select Room</label>
+
+                    <select id="scheduleRoom" required>
+                        <option value="Living Room">Living Room</option>
+                        <option value="Bedroom">Bedroom</option>
+                        <option value="Kitchen">Kitchen</option>
+                        <option value="Bathroom">Bathroom</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="scheduleAction">Action</label>
+
+                    <select id="scheduleAction" required>
+                        <option value="ON">Turn ON</option>
+                        <option value="OFF">Turn OFF</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="scheduleTime">Time</label>
+
+                    <input
+                        type="time"
+                        id="scheduleTime"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit" class="add-schedule-btn">
+                + Add Schedule
+            </button>
+
+        </form>
+
+        <div class="schedule-list-container">
+            <h3>Saved Schedules</h3>
+
+            <div id="scheduleList">
+                <p>No schedules created yet.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+<article class="panel" id="schedule"></article>
+<article class="panel" id="activity">
+
+</article>
